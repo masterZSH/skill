@@ -100,8 +100,87 @@ cp -r pua ~/.claude/skills/        # 或 ~/.codebuddy/skills/
 
 技能是否被加载由 `SKILL.md` 顶部 frontmatter 的 `name` + `description` 决定：Agent 依据 `description` 判断何时触发。
 
+## 技能标准
+
+本仓库遵循 [Agent Skills Specification](https://agentskills.io/specification)。
+
+### 目录结构
+
+一个技能就是一个目录，至少包含 `SKILL.md`：
+
+```text
+skill-name/
+├── SKILL.md          # 必需：frontmatter 元数据 + 指令正文
+├── scripts/          # 可选：Agent 可执行代码（自包含或注明依赖、有清晰报错、能处理边界情况）
+├── references/       # 可选：按需阅读的文档（REFERENCE.md、FORMS.md、领域文件等，单文件保持聚焦）
+├── assets/           # 可选：模板、图片、查找表、schema 等静态资源
+└── ...               # 允许任意其他文件或目录
+```
+
+### `SKILL.md` frontmatter
+
+文件必须是 YAML frontmatter + Markdown 正文。
+
+必填字段：
+
+| 字段 | 约束 |
+|---|---|
+| `name` | 1–64 字符；只能包含小写字母、数字、连字符；不能以连字符开头或结尾，不能出现连续 `--`；必须与所在目录同名 |
+| `description` | 1–1024 字符，非空；应同时说明「做什么」和「何时用」，并包含便于 Agent 识别任务的关键词 |
+
+可选字段：
+
+| 字段 | 说明 |
+|---|---|
+| `license` | 许可证名称，或随附许可证文件的引用（建议简短） |
+| `compatibility` | 1–500 字符；标注环境要求（目标产品、所需系统包、网络访问等），大多数技能不需要 |
+| `metadata` | 字符串键 → 字符串值的映射，存放规范未定义的自定义属性（建议键名足够独特以免冲突） |
+| `allowed-tools` | 空格分隔的预授权工具串，实验性，各 Agent 实现支持程度不一 |
+
+最小示例：
+
+```yaml
+---
+name: skill-name
+description: A description of what this skill does and when to use it.
+---
+```
+
+### 正文与渐进式披露
+
+- 正文格式不限，建议包含分步指令、输入输出示例、常见边界情况
+- Agent 分三层渐进加载：
+  1. 元数据（约 100 tokens）：`name` + `description`，启动时对所有技能加载
+  2. 指令（建议 < 5000 tokens）：技能被激活时加载整个 `SKILL.md` 正文
+  3. 资源（按需）：`scripts/`、`references/`、`assets/` 中的文件仅在需要时加载
+- 建议 `SKILL.md` 控制在 500 行以内，详细参考材料拆到单独文件
+- 引用其他文件时用相对技能根目录的路径（如 `references/REFERENCE.md`），引用层级保持一层，避免深层引用链
+
+### 校验
+
+用官方参考库 [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref) 校验 frontmatter 与命名：
+
+```bash
+skills-ref validate ./my-skill
+```
+
+### 本仓库合规情况
+
+| 技能 | `name` 与目录同名 | `description` 字符数 | `SKILL.md` 行数 | 其他 frontmatter 字段 |
+|---|---|---|---|---|
+| `ffmpeg` | 是 | 327 | 96 | 无 |
+| `frontend-design` | 是 | 399 | 42 | `license`（指向未提交的 `LICENSE.txt`） |
+| `pua` | 是 | 217 | 412 | `license: MIT` |
+| `web-reader` | 是 | 194 | 70 | `category`（非规范字段） |
+
+四个技能均满足必填字段、命名规则、description 长度上限与 500 行以内的建议。仍与规范有出入的地方：
+
+- `web-reader` 的 `category: tool` 不是规范定义的顶层字段，规范要求自定义属性放进 `metadata`（字符串键值映射）
+- `frontend-design` 的 `license` 引用的 `LICENSE.txt` 未随仓库提交
+- `pua` 正文约 29.7 KB（中文），行数未超限但体量超出「正文 < 5000 tokens」的建议，可按渐进式披露拆出 `references/`
+- `ffmpeg`、`web-reader` 依赖宿主环境提供的工具，可用 `compatibility` 标注环境要求（可选）
+
 ## 维护提示
 
-- 四个技能中，`frontend-design`、`pua`、`web-reader` 带 YAML frontmatter（`name` / `description`，部分含 `license` / `category`）；`ffmpeg/SKILL.md` 没有 frontmatter，只有正文，若需被自动发现要补上 `name` 与 `description`
-- `frontend-design` 声明的 `LICENSE.txt` 未随仓库提交
-- `ffmpeg` 与 `web-reader` 描述的是宿主环境提供的工具（`video_trimmer` 等、`read_url`），本仓库不含其实现
+- 仓库只存 `SKILL.md` 文本，无脚本、无依赖、无构建步骤；改动 frontmatter 或目录名后，建议按「技能标准」里的 `skills-ref validate ./<skill>` 校验
+- 与规范有出入之处统一见「本仓库合规情况」，新增技能时保持 `name` 与目录同名、`description` 写清「做什么 + 何时用」

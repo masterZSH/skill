@@ -1,3 +1,8 @@
+---
+name: ffmpeg
+description: Process video and audio with FFmpeg-backed tools, no AI inference required. Use when the user asks to cut, trim, change speed, concatenate, extract or mix audio, burn in subtitles, composite overlays, encode, enhance faces, color grade, or clean up audio — and for any video/audio editing task that does not need AI generation.
+---
+
 # FFmpeg Skill
 
 ## When to Use
