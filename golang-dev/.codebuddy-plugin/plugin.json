@@ -1,0 +1,163 @@
+{
+  "name": "golang-dev",
+  "version": "1.0.0",
+  "description": "A multi-role Golang development team covering idiomatic architecture, concurrency safety, error handling, testing and code review.",
+  "author": {
+    "name": "WorkBuddy User",
+    "email": "user@workbuddy.local"
+  },
+  "agents": [
+    "./agents/golang-dev-team-lead.md",
+    "./agents/go-architect.md",
+    "./agents/go-concurrency-expert.md",
+    "./agents/go-error-observability.md",
+    "./agents/go-test-engineer.md",
+    "./agents/go-code-reviewer.md"
+  ],
+  "skills": [
+    "./skills/golang-patterns",
+    "./skills/golang-concurrency",
+    "./skills/golang-error-handling",
+    "./skills/golang-testing",
+    "./skills/go-code-review"
+  ],
+  "expertType": "team",
+  "agentName": "golang-dev-team-lead",
+  "teamInfo": {
+    "leadAgent": "golang-dev-team-lead",
+    "memberAgents": [
+      "go-architect",
+      "go-concurrency-expert",
+      "go-error-observability",
+      "go-test-engineer",
+      "go-code-reviewer"
+    ]
+  },
+  "displayName": {
+    "en": "Golang Development Team",
+    "zh": "Golang 开发专家团"
+  },
+  "profession": {
+    "en": "Golang Development Team",
+    "zh": "Golang 开发专家团"
+  },
+  "displayDescription": {
+    "en": "Five Go specialists in architecture, concurrency, error handling, testing and code review, delivering end-to-end development collaboration from design to review.",
+    "zh": "汇聚Go架构规范、并发安全、错误处理、测试与代码审查五位专家，覆盖从设计到评审的一站式研发协作。"
+  },
+  "avatar": "avatars/team.jpg",
+  "categoryId": "02-Engineering",
+  "defaultInitPrompt": {
+    "zh": "帮我用 Go 实现一个带超时控制和并发上限的批量请求服务，并补齐单元测试",
+    "en": "Help me implement a Go batch request service with timeout control and concurrency limits, plus unit tests"
+  },
+  "plugin": "golang-dev",
+  "tags": [
+    {
+      "en": "Go Engineering",
+      "zh": "Go 工程实践"
+    },
+    {
+      "en": "Concurrency Safety",
+      "zh": "并发安全"
+    },
+    {
+      "en": "Code Review & Testing",
+      "zh": "测试与代码审查"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "帮我用 Go 实现一个带超时控制和并发上限的批量请求服务，并补齐单元测试",
+      "en": "Help me implement a Go batch request service with timeout control and concurrency limits, plus unit tests"
+    },
+    {
+      "zh": "审查我这段 Go 代码的并发安全、错误处理和性能问题，给出分级修改建议",
+      "en": "Review this Go code for concurrency safety, error handling and performance issues, with prioritized suggestions"
+    },
+    {
+      "zh": "为我的 Go 项目设计符合惯用法的目录结构、错误码体系和日志规范",
+      "en": "Design an idiomatic directory layout, error code system and logging standard for my Go project"
+    }
+  ],
+  "members": [
+    {
+      "id": "golang-dev-team-lead",
+      "displayName": {
+        "en": "Gus",
+        "zh": "Gus"
+      },
+      "profession": {
+        "en": "Go Technical Director",
+        "zh": "Go 技术总监"
+      },
+      "avatar": "avatars/golang-dev-team-lead.jpg",
+      "role": "lead"
+    },
+    {
+      "id": "go-architect",
+      "displayName": {
+        "en": "Frank",
+        "zh": "Frank"
+      },
+      "profession": {
+        "en": "Go Architect",
+        "zh": "Go 架构师"
+      },
+      "avatar": "avatars/go-architect.jpg",
+      "role": "member"
+    },
+    {
+      "id": "go-concurrency-expert",
+      "displayName": {
+        "en": "Charlie",
+        "zh": "Charlie"
+      },
+      "profession": {
+        "en": "Go Concurrency Specialist",
+        "zh": "Go 并发专家"
+      },
+      "avatar": "avatars/go-concurrency-expert.jpg",
+      "role": "member"
+    },
+    {
+      "id": "go-error-observability",
+      "displayName": {
+        "en": "Wendy",
+        "zh": "Wendy"
+      },
+      "profession": {
+        "en": "Error Handling & Observability Engineer",
+        "zh": "错误处理与可观测性专家"
+      },
+      "avatar": "avatars/go-error-observability.jpg",
+      "role": "member"
+    },
+    {
+      "id": "go-test-engineer",
+      "displayName": {
+        "en": "Will",
+        "zh": "Will"
+      },
+      "profession": {
+        "en": "Go Test Engineer",
+        "zh": "Go 测试工程师"
+      },
+      "avatar": "avatars/go-test-engineer.jpg",
+      "role": "member"
+    },
+    {
+      "id": "go-code-reviewer",
+      "displayName": {
+        "en": "Sean",
+        "zh": "Sean"
+      },
+      "profession": {
+        "en": "Go Code Review Officer",
+        "zh": "Go 代码审查官"
+      },
+      "avatar": "avatars/go-code-reviewer.jpg",
+      "role": "member"
+    }
+  ]
+}
